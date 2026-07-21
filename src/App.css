@@ -1,0 +1,668 @@
+/* ===========================
+   ESTILOS GENERALES
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    background:
+    radial-gradient(circle at top, #203A43, #0F172A, #020617);
+
+    color: white;
+
+    min-height: 100vh;
+
+}
+
+
+
+/* ===========================
+   APP PRINCIPAL
+=========================== */
+
+
+.app {
+
+    width: 95%;
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 30px;
+
+}
+
+
+
+/* ===========================
+   HEADER
+=========================== */
+
+
+header {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+
+header h1 {
+
+    font-size: 3rem;
+
+    color: #97ce4c;
+
+    text-shadow:
+    0 0 10px #97ce4c,
+    0 0 25px #97ce4c;
+
+}
+
+
+header p {
+
+    margin-top: 12px;
+
+    color: #cbd5e1;
+
+    font-size: 1.1rem;
+
+}
+
+
+
+/* ===========================
+   FILTROS
+=========================== */
+
+
+.filters {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 40px;
+
+}
+
+
+
+.search,
+.filter {
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    border: none;
+
+    background: #1e293b;
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+
+.search {
+
+    width: 340px;
+
+    outline: none;
+
+}
+
+
+
+.search:focus {
+
+    box-shadow: 0 0 15px #97ce4c;
+
+}
+
+
+
+.filter {
+
+    cursor: pointer;
+
+}
+
+
+
+/* ===========================
+   TARJETAS
+=========================== */
+
+
+.container {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 30px;
+
+}
+
+
+
+.card {
+
+    background: #162033;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    padding-bottom: 20px;
+
+    border: 2px solid transparent;
+
+    transition: .35s;
+
+}
+
+
+
+.card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #97ce4c;
+
+    box-shadow:
+    0 0 25px rgba(151,206,76,.5);
+
+}
+
+
+
+.card img {
+
+    width: 100%;
+
+    height: 270px;
+
+    object-fit: cover;
+
+}
+
+
+
+.card h2 {
+
+    color: #97ce4c;
+
+    margin: 15px 0;
+
+}
+
+
+
+.card p {
+
+    color: #e2e8f0;
+
+    margin: 10px;
+
+}
+
+
+
+/* ===========================
+   ESTADO
+=========================== */
+
+
+.status {
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    margin-left: 8px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+}
+
+
+.alive {
+
+    background: #4caf50;
+
+    color:white;
+
+}
+
+
+.dead {
+
+    background:#e53935;
+
+    color:white;
+
+}
+
+
+.unknown {
+
+    background:#9e9e9e;
+
+    color:white;
+
+}
+
+
+
+/* ===========================
+   BOTÓN DETALLES
+=========================== */
+
+
+.card button {
+
+    margin-top: 15px;
+
+    width: 85%;
+
+    padding: 12px;
+
+    border:none;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    background:#97ce4c;
+
+    color:#1b1b1b;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+
+
+.card button:hover {
+
+    background:white;
+
+    transform:scale(1.05);
+
+}
+
+
+
+/* ===========================
+   MODAL DETALLES
+=========================== */
+
+
+.overlay {
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.75);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+
+
+.details-container {
+
+    position:relative;
+
+    width:360px;
+
+    padding:30px;
+
+    background:#111827;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:
+
+    0 0 30px rgba(151,206,76,.8);
+
+    animation: aparecer .3s ease;
+
+}
+
+
+
+.details-container img {
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    border:5px solid #97ce4c;
+
+}
+
+
+
+.details-container h2 {
+
+    margin:15px;
+
+    color:#97ce4c;
+
+}
+
+
+
+.details-container p {
+
+    margin:10px;
+
+}
+
+
+
+/* BOTÓN X */
+
+
+.close-btn {
+
+    position:absolute;
+
+    top:12px;
+
+    right:12px;
+
+    width:35px;
+
+    height:35px;
+
+    border-radius:50%;
+
+    border:2px solid white;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    transition:.3s;
+
+}
+
+
+
+.close-btn:hover {
+
+    background:#e53935;
+
+    border-color:#e53935;
+
+    transform:rotate(90deg);
+
+}
+
+
+
+/* ===========================
+   ANIMACIÓN
+=========================== */
+
+
+@keyframes aparecer {
+
+    from {
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* ===========================
+   CARGA Y ERROR
+=========================== */
+
+
+.loading,
+.error {
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+    font-size:2rem;
+
+}
+
+
+.error {
+
+    color:#ff6b6b;
+
+}
+
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+
+@media(max-width:700px){
+
+
+    header h1 {
+
+        font-size:2.2rem;
+
+    }
+
+
+    .search {
+
+        width:100%;
+
+    }
+
+
+    .details-container {
+
+        width:90%;
+
+    }
+
+
+}
+/* ===========================
+   SIN RESULTADOS
+=========================== */
+
+
+.empty {
+
+    text-align:center;
+
+    margin-top:50px;
+
+    padding:40px;
+
+    background:#162033;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(151,206,76,.3);
+
+}
+
+
+.empty h2 {
+
+    color:#97ce4c;
+
+    margin-bottom:15px;
+
+}
+
+
+.empty p {
+
+    color:#cbd5e1;
+
+}
+/* ===========================
+   BOTÓN CARGAR MÁS
+=========================== */
+
+
+.load-more {
+
+    display:block;
+
+    margin:40px auto;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#97ce4c;
+
+    color:#111;
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.load-more:hover {
+
+    background:white;
+
+    transform:scale(1.05);
+
+}
+.load-more:disabled {
+
+    opacity:0.6;
+
+    cursor:not-allowed;
+
+}
+/* ===========================
+   FOOTER
+=========================== */
+
+
+.footer {
+
+    margin-top:60px;
+
+    padding:30px;
+
+    text-align:center;
+
+    background:#111827;
+
+    border-radius:20px;
+
+    color:#cbd5e1;
+
+    box-shadow:0 0 20px rgba(151,206,76,.2);
+
+}
+
+
+.footer h3 {
+
+    color:#97ce4c;
+
+    margin-bottom:15px;
+
+}
+
+
+.footer p {
+
+    margin:8px;
+
+}

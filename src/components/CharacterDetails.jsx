@@ -1,0 +1,58 @@
+function CharacterDetails({ character, onClose }) {
+
+    if (!character) {
+        return null;
+    }
+
+
+    return (
+    <div className="overlay">
+
+        <div className="details-container">
+
+            <button 
+                className="close-btn"
+                onClick={onClose}
+            >
+                ✖ 
+            </button>
+
+
+            <img
+                src={character.image}
+                alt={character.name}
+            />
+
+
+            <h2>{character.name}</h2>
+
+
+            <p>
+                <strong>Estado:</strong> {character.status}
+            </p>
+
+            <p>
+                <strong>Especie:</strong> {character.species}
+            </p>
+
+            <p>
+                <strong>Género:</strong> {character.gender}
+            </p>
+
+            <p>
+                <strong>Origen:</strong> {character.origin.name}
+            </p>
+
+            <p>
+                <strong>Ubicación:</strong> {character.location.name}
+            </p>
+
+
+                </div>
+
+    </div>
+);
+}
+
+
+export default CharacterDetails;
